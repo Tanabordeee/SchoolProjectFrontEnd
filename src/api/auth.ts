@@ -5,8 +5,8 @@ export async function LoginUser(data: {
   password: string;
 }) {
   try {
-    const res = await axios.post(`${import.meta.env.VITE_API_KEY}/login`, data, { withCredentials: true });
-    return res.data; 
+    const res = await axios.post(`${import.meta.env.VITE_API_KEY}/login`, data);
+    return res.data;
   } catch (err: any) {
     if (axios.isAxiosError(err)) {
       const message = err.response?.data?.message || err.message || "Unknown error";

@@ -12,8 +12,9 @@ export function useCheckRole(requiredRoles: string[]) {
 
     async function fetchUser() {
       try {
+        const token = localStorage.getItem("token");
         const res = await axios.get(`${import.meta.env.VITE_API_KEY}/me`, {
-          withCredentials: true,
+          headers: token ? { Authorization: `Bearer ${token}` } : undefined,
         });
 
         const role = res.data?.role;

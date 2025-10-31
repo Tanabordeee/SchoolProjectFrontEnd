@@ -2,10 +2,13 @@ import axios from "axios";
 
 export async function changePassword(password: string) {
   try {
+    const token = localStorage.getItem("token");
     const response = await axios.patch(
       `${import.meta.env.VITE_API_KEY}/changepassword`,
       { password },
-      { withCredentials: true } // ส่ง cookie ไปด้วย
+      {
+        headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+      }
     );
 
     return response.data;

@@ -2,7 +2,10 @@ import axios from "axios";
 
 export async function CheckRedirect() {
     try{
-        const res = await axios.get(`${import.meta.env.VITE_API_KEY}/me` , { withCredentials: true });
+        const token = localStorage.getItem("token");
+        const res = await axios.get(`${import.meta.env.VITE_API_KEY}/me` , {
+          headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+        });
         if(res.status == 401) return {role:null};
         else return {role : res.data.role}
     }catch(err){

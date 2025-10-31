@@ -1,7 +1,10 @@
 import axios from "axios";
 export async function GetTeacher() {
     try{
-        const res = await axios.get(`${import.meta.env.VITE_API_KEY}/teacher` , { withCredentials: true });
+        const token = localStorage.getItem("token");
+        const res = await axios.get(`${import.meta.env.VITE_API_KEY}/teacher` , {
+          headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+        });
         if(res.status==200) return {data : res.data}
     }catch(err){
       if (axios.isAxiosError(err)) {

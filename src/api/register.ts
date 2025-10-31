@@ -3,10 +3,13 @@ import type { Parent } from "../components/parentForm";
 import type { Student } from "../components/StudentForm";
 export async function RegisterParentAndStudent(data: { parent: Parent, students: Student[] }) {
   try {
+    const token = localStorage.getItem("token");
     const res = await axios.post(
       `${import.meta.env.VITE_API_KEY}/parent/student/register`,
       data,
-      { withCredentials: true }
+      {
+        headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+      }
     );
     return res.data;
   } catch (err) {

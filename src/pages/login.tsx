@@ -10,6 +10,9 @@ export default function LoginComponent() {
   const mutation = useMutation({
     mutationFn: LoginUser,
     onSuccess: (data) => {
+      if (data?.token) {
+        localStorage.setItem("token", data.token);
+      }
       Swal.fire({ title: "Login สำเร็จ", icon: "success" })
       if (data.role === "teacher") navigation("/teacher");
       else if (data.role === "student" || data.role === "parent") navigation("/home");
