@@ -6,8 +6,8 @@ import { GetStudentID } from "../api/getstudentID";
 import { useMutation } from "@tanstack/react-query";
 import { GetTeacher } from "../api/getteacher";
 
-const socket = io("http://localhost:3000");
-
+const socket = io(`${import.meta.env.VITE_SOCKET}`);
+console.log(`${import.meta.env.VITE_SOCKET}`)
 interface UserLocation {
   id: string;
   role: string;
