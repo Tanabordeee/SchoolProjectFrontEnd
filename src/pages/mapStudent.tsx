@@ -3,12 +3,21 @@ import L, { Map as LeafletMap} from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { Marker } from "leaflet";
 import { Socket } from "socket.io-client";
-
+import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
+import markerIcon from "leaflet/dist/images/marker-icon.png";
+import markerShadow from "leaflet/dist/images/marker-shadow.png";
+delete (L.Icon.Default.prototype as any)._getIconUrl;
+L.Icon.Default.mergeOptions({
+  iconRetinaUrl: markerIcon2x,
+  iconUrl: markerIcon,
+  shadowUrl: markerShadow,
+});
 export default function MapComponent({socket}: {socket: Socket}) {
   const mapRef = useRef<LeafletMap | null>(null);
   const [myMarker, setmyMarker] = useState<Marker | null>(null);
   const [isMapReady, setIsMapReady] = useState(false);
   const parentMarkerRef = useRef<Marker | null>(null);
+  
   useEffect(() => {
     if (!mapRef.current) {
       mapRef.current = L.map("map").setView(

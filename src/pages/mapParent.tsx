@@ -1,8 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import L, { Map as LeafletMap} from "leaflet";
+import L, { Map as LeafletMap } from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { Marker } from "leaflet";
 import { Socket } from "socket.io-client";
+import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
+import markerIcon from "leaflet/dist/images/marker-icon.png";
+import markerShadow from "leaflet/dist/images/marker-shadow.png";
+
 interface Student {
   id: string;
   nickname: string;
@@ -10,6 +14,13 @@ interface Student {
   lng: number;
   admit?: boolean;
 }
+// ตั้งค่า default icon ของ Leaflet ให้ถูกต้อง
+delete (L.Icon.Default.prototype as any)._getIconUrl;
+L.Icon.Default.mergeOptions({
+  iconRetinaUrl: markerIcon2x,
+  iconUrl: markerIcon,
+  shadowUrl: markerShadow,
+});
 export default function MapComponent({socket , students = []}: {socket: Socket; students?:Student[];} ) {
   const mapRef = useRef<LeafletMap | null>(null);
   const [myMarker, setmyMarker] = useState<Marker | null>(null);
